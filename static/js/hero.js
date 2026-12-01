@@ -1,5 +1,6 @@
-/* CTPENN hero carousel — CTPVerse-style rotating banner over the 5
-   CTPETEAMS hero images (framed to 1920x1080). True dissolve: the incoming
+/* CTPENN hero carousel — CTPVerse-style rotating banner over 5 slides:
+   the original CTPETEAMS hero images, byte-for-byte unaltered
+   (true sizes, no re-framing). True dissolve: the incoming
    slide goes fully opaque UNDERNEATH, the outgoing slide melts away on top
    over 1s. Linear auto-advance every 11 seconds (next slide in DOM order,
    wrapping). Prev/next arrows and swipe stay linear through DOM order.
@@ -10,7 +11,7 @@
   var banner=document.getElementById('hero-banner');
   if(!banner) return;
   var captions=[
-    'Where higher minds meet.',
+    'Where higher minds meet — information-based networking.',
     'C-NODAL \u2014 nodes connecting to nodes.',
     'The conscious network.',
     'Consciousness \u2014 a luminous mind, connected.',
