@@ -1,13 +1,19 @@
 {{ define "main" }}
-  <main>
-    <section class="panel" aria-label="{{ .Title }}">
-      <div class="eyebrow">CTPENN — CTP Energy Nexus Networking</div>
-      <h1 style="font-size:34px; margin:10px 0 6px;">{{ .Title }}</h1>
-      {{ with .Params.subtitle }}<p style="color:var(--muted); font-size:16px;">{{ . }}</p>{{ end }}
-      <div style="margin-top:18px;">
-        {{ .Content }}
-      </div>
-      <p style="margin-top:28px;"><a href="/" style="display:inline-block; padding:10px 22px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--text); font-weight:600; text-decoration:none;">&larr; Back to CTPENN home</a></p>
-    </section>
-  </main>
+<div class="layout" id="top">
+{{ partial "sidebar-left.html" . }}
+<main class="col col-center">
+          <section class="block" aria-label="{{ .Title }}">
+            <div class="block-title">CTPENN</div>
+            <div class="block-body">
+              <h2 class="sec">{{ .Title }}</h2>
+              {{ with .Params.subtitle }}<p class="small muted">{{ . }}</p>{{ end }}
+              {{ .Content }}
+              <div class="btn-row" style="margin-top:14px">
+                <a class="btn" href="/">CTPENN home</a>
+              </div>
+            </div>
+          </section>
+</main>
+{{ partial "sidebar-right.html" . }}
+</div>
 {{ end }}
