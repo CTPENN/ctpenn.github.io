@@ -2,14 +2,31 @@
 <div class="layout" id="top">
 {{ partial "sidebar-left.html" . }}
 <main class="col col-center">
-          <section class="hero-banner" id="hero-banner" aria-label="CTPENN hero banner">
+          <section class="hero-banner" id="hero-banner" aria-roledescription="carousel" aria-label="CTPENN hero banner">
             <div class="hero-viewport">
               <figure class="hero-slide is-active">
-                <img src="/assets/hero/ctpenn-ecosystem-hero.jpg" alt="CTP Energy ecosystem architecture — a designed stack, one integrated system" width="1920" height="1080" loading="eager" fetchpriority="high" />
+                <img src="/assets/hero/ctpenn-hero-network.jpg" alt="CTPENN — a glowing network constellation, nodes linked into one web" width="1920" height="1080" loading="eager" fetchpriority="high" />
               </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <img src="/assets/hero/ctpenn-hero-cnodal.jpg" alt="C-NODAL — figures standing on glowing platforms around a bright star" width="1920" height="1080" loading="lazy" />
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <img src="/assets/hero/ctpenn-hero-manifesto.jpg" alt="The conscious network — a luminous being leading others through the dark" width="1920" height="1080" loading="lazy" />
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <img src="/assets/hero/ctpenn-hero-consciousness.jpg" alt="Consciousness — a luminous mind connected to a team" width="1920" height="1080" loading="lazy" />
+              </figure>
+              <figure class="hero-slide" aria-hidden="true">
+                <img src="/assets/hero/ctpenn-hero-energy-team.jpg" alt="Energy flowing through a team gathered around a shared project" width="1920" height="1080" loading="lazy" />
+              </figure>
+              <button type="button" class="hero-arrow hero-arrow-prev" id="heroPrev" aria-label="Previous hero image">&#8249;</button>
+              <button type="button" class="hero-arrow hero-arrow-next" id="heroNext" aria-label="Next hero image">&#8250;</button>
             </div>
             <div class="hero-bar">
-              <p class="hero-caption">Where higher minds meet.</p>
+              <p class="hero-caption" id="heroCaption">Where higher minds meet.</p>
+              <div class="hero-controls">
+                <span class="hero-count" id="heroCount" aria-live="polite">Hero 1 of 5</span>
+              </div>
             </div>
           </section>
 
