@@ -1,5 +1,6 @@
-/* CTPENN hero carousel — CTPVerse-style rotating banner over the 5
-   CTPETEAMS hero images (framed to 1920x1080). True dissolve: the incoming
+/* CTPENN hero carousel — CTPVerse-style rotating banner over 20 slides:
+   the 5 CTPETEAMS hero images plus 15 new information-network images
+   (framed to 1920x1080). True dissolve: the incoming
    slide goes fully opaque UNDERNEATH, the outgoing slide melts away on top
    over 1s. Linear auto-advance every 11 seconds (next slide in DOM order,
    wrapping). Prev/next arrows and swipe stay linear through DOM order.
@@ -14,7 +15,22 @@
     'C-NODAL \u2014 nodes connecting to nodes.',
     'The conscious network.',
     'Consciousness \u2014 a luminous mind, connected.',
-    'Energy flowing through a team.'
+    'Energy flowing through a team.',
+    'The network thinks \u2014 nodes, signals, intelligence.',
+    'Constellations \u2014 the oldest network map.',
+    'Nodes connecting to nodes.',
+    'Conversations become connections.',
+    'Nature networks \u2014 mycelium, the original web.',
+    'Neurons \u2014 the network inside the mind.',
+    'The internet, mapped \u2014 signals finding their way.',
+    'The eye of the network \u2014 awareness, looking back.',
+    'Layers of intelligence \u2014 input, hidden, output.',
+    'Communities form around what matters.',
+    'Civilization, lit up \u2014 a network you can see from space.',
+    'Your graph \u2014 clusters of aligned minds.',
+    'Above the noise \u2014 the network from orbit.',
+    'Every leaf a node \u2014 connection is how life works.',
+    'New stars forming \u2014 the network grows.'
   ];
   var slides=[].slice.call(banner.querySelectorAll('.hero-slide'));
   var captionEl=document.getElementById('heroCaption');
@@ -62,7 +78,7 @@
     if(manual) restart();
   }
   /* Auto-advance is LINEAR: each automatic step goes to the next slide in
-     DOM order (wrapping to the first after the last), so the Hero X of 5
+     DOM order (wrapping to the first after the last), so the Hero X of 20
      counter always steps +1 and the rotation is predictable. The prev /
      next arrows and swipes stay linear through DOM order as well. */
   function nextHero(){
