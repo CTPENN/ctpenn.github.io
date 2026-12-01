@@ -11,7 +11,7 @@
   var banner=document.getElementById('hero-banner');
   if(!banner) return;
   var captions=[
-    'Where higher minds meet — information-based networking.',
+    'Where higher advanced CTP minds meet — information-based nodal networking.',
     'C-NODAL \u2014 nodes connecting to nodes.',
     'The conscious network.',
     'Consciousness \u2014 a luminous mind, connected.',
