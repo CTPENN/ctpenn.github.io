@@ -1,6 +1,7 @@
-/* CTPENN hero carousel — CTPVerse-style rotating banner over 5 slides:
-   the original CTPETEAMS hero images, byte-for-byte unaltered
-   (true sizes, no re-framing). True dissolve: the incoming
+/* CTPENN hero carousel — CTPVerse-style rotating banner over 10 slides:
+   the 5 original CTPETEAMS hero images, byte-for-byte unaltered
+   (true sizes, no re-framing), plus 5 LinkedIn node graphics scaled to
+   the matching hero sizes (never resized heroes). True dissolve: the incoming
    slide goes fully opaque UNDERNEATH, the outgoing slide melts away on top
    over 1s. Linear auto-advance every 11 seconds (next slide in DOM order,
    wrapping). Prev/next arrows and swipe stay linear through DOM order.
@@ -15,7 +16,12 @@
     'C-NODAL \u2014 nodes connecting to nodes.',
     'The conscious network.',
     'Consciousness \u2014 a luminous mind, connected.',
-    'Energy flowing through a team.'
+    'Energy flowing through a team.',
+    'The welcome hub \u2014 one central node, the network radiating outward.',
+    'C-NODAL \u2014 concentric rings around a bright central hub.',
+    'The manifesto \u2014 one figure as the central node.',
+    'Calling all community builders.',
+    'The city portal \u2014 figures as nodes in a night city.'
   ];
   var slides=[].slice.call(banner.querySelectorAll('.hero-slide'));
   var captionEl=document.getElementById('heroCaption');
@@ -63,7 +69,7 @@
     if(manual) restart();
   }
   /* Auto-advance is LINEAR: each automatic step goes to the next slide in
-     DOM order (wrapping to the first after the last), so the Hero X of 5
+     DOM order (wrapping to the first after the last), so the Hero X of 10
      counter always steps +1 and the rotation is predictable. The prev /
      next arrows and swipes stay linear through DOM order as well. */
   function nextHero(){
@@ -90,7 +96,7 @@
   if(prevBtn) prevBtn.addEventListener('click',function(){ showHero(heroIdx-1,true); });
   if(nextBtn) nextBtn.addEventListener('click',function(){ showHero(heroIdx+1,true); });
   /* Touch swipe — swipe left for the next hero, swipe right for the previous one.
-     Works alongside the prev / next arrows, the caption and the Hero X of 5 counter. */
+     Works alongside the prev / next arrows, the caption and the Hero X of 10 counter. */
   var swipeX=null, swipeY=null;
   function swipeStart(x,y){ swipeX=x; swipeY=y; }
   function swipeEnd(x,y){
