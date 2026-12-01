@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en" data-theme="midnight" data-width="full">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body id="top" class="corp">
+<div class="wrap">
+{{ partial "header.html" . }}
+{{ block "main" . }}{{ end }}
+{{ partial "footer.html" . }}
+</div><!-- /.wrap -->
+<div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+{{ partial "scripts.html" . }}
+</body>
+</html>
