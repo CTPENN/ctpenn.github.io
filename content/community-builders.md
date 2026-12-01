@@ -32,4 +32,4 @@ This ties directly into our CTP-EOS Linux and Linux project — a next-generatio
 
 …we would love to connect with you!
 
-Message us on [LinkedIn](https://www.linkedin.com/groups/13289391/) or reach out via [info@ctp-energy.com](mailto:info@ctp-energy.com) to explore how you can be part of the next phase of CTP Energy's journey. Let's build a community where the future is not only imagined — but actively created.
+Reach out via [info@ctp-energy.com](mailto:info@ctp-energy.com) to explore how you can be part of the next phase of CTP Energy's journey. Let's build a community where the future is not only imagined — but actively created.
