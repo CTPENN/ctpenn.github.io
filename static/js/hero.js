@@ -3,8 +3,9 @@
    (true sizes, no re-framing), plus 5 LinkedIn node graphics scaled to
    the matching hero sizes (never resized heroes). True dissolve: the incoming
    slide goes fully opaque UNDERNEATH, the outgoing slide melts away on top
-   over 1s. Linear auto-advance every 11 seconds (next slide in DOM order,
-   wrapping). Prev/next arrows and swipe stay linear through DOM order.
+   over 1s. RANDOM auto-advance every 5 seconds, like CTPETEAMS: a random
+   slide is shown first on load, then a random different slide every 5s.
+   Prev/next arrows and swipe step linearly through DOM order.
    Includes the FIN-DSP fix: a leaving slide's link is untabbable and
    unclickable, and the leaving layer is retired once its dissolve ends,
    so no stale slide can sit on top and steal clicks from the held slide. */
@@ -68,12 +69,16 @@
     if(countEl) countEl.textContent='Hero '+(heroIdx+1)+' of '+slides.length;
     if(manual) restart();
   }
-  /* Auto-advance is LINEAR: each automatic step goes to the next slide in
-     DOM order (wrapping to the first after the last), so the Hero X of 10
-     counter always steps +1 and the rotation is predictable. The prev /
-     next arrows and swipes stay linear through DOM order as well. */
+  /* Auto-advance is RANDOM, like CTPETEAMS: each automatic step picks a
+     random slide other than the current one, so the rotation never walks
+     in DOM order. The Hero X of 10 counter shows whichever slide is
+     current. The prev / next arrows and swipes step linearly through DOM
+     order. */
   function nextHero(){
-    var target=(heroIdx+1)%slides.length;
+    var target=heroIdx;
+    while(target===heroIdx && slides.length>1){
+      target=Math.floor(Math.random()*slides.length);
+    }
     var img=slides[target].querySelector('img');
     var done=false;
     function go(){ if(!done){ done=true; showHero(target,false); } }
@@ -90,7 +95,7 @@
   function start(){
     stop();
     if(reduceMotion || slides.length<2) return;
-    timer=setInterval(nextHero,11000);
+    timer=setInterval(nextHero,5000);
   }
   function restart(){ start(); }
   if(prevBtn) prevBtn.addEventListener('click',function(){ showHero(heroIdx-1,true); });
@@ -150,6 +155,6 @@
     if(window.requestIdleCallback){ requestIdleCallback(step,{timeout:3000}); }
     else { setTimeout(step,1500); }
   })();
-  showHero(0,false);
+  showHero(Math.floor(Math.random()*slides.length),false);
   start();
 })();
