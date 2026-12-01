@@ -237,6 +237,22 @@
       <p>The map is the product direction. A Vercel backend will power graphic and UI tools giving a graphical display of 1st, 2nd and 3rd degree connections — a visual representation like the Obsidian graph view, where nodes map across the network of ideas. That capability is coming; it is not built yet. The map on this page is the concept, not the product — and it will be the first thing members see. Not a feed, not a list, a map.</p>
     </section>
 
+    <section class="panel" id="network-map" aria-label="The Network Map — demo">
+      <div class="eyebrow">The Network Map — Demo</div>
+      <h2>See the map work — a demo with sample data</h2>
+      <p>This is a <b>demo with sample data</b> — fields and roles, not people, and not live member data. The center node is you; around it, the fields of the network in 1st, 2nd and 3rd degree rings. Drag the nodes, scroll to zoom, and click any node to highlight its connections, color-coded by degree.</p>
+      <p>The live map — with real member data, powered by a Vercel backend — comes later. This demo is the shape of it, not the product itself.</p>
+      <div id="demo-graph" aria-label="Demo network graph — sample data"></div>
+      <div class="demo-legend">
+        <span><i class="dot" style="background:#5ED0F0"></i>Selected / You</span>
+        <span><i class="dot" style="background:#4ADE80"></i>1st degree</span>
+        <span><i class="dot" style="background:#F5B544"></i>2nd degree</span>
+        <span><i class="dot" style="background:#C084FC"></i>3rd degree</span>
+      </div>
+      <p id="demo-status" style="color:var(--muted); font-size:13.5px; margin-top:8px;">Selected: You — 24 nodes within 3 degrees. Click empty space to reset.</p>
+      <p style="margin-top:14px;"><button type="button" id="demo-reset" style="padding:10px 22px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--text); font-weight:600; cursor:pointer;">Reset view</button></p>
+    </section>
+
     <section id="inside" aria-label="Inside CTPENN">
       <div class="news-head">
         <h2>Inside CTPENN</h2>
@@ -303,5 +319,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
 <script src="{{ "js/site-mode.js" | relURL }}"></script>
+<script src="{{ "js/vis-network.min.js" | relURL }}" defer></script>
+<script src="{{ "js/demo-graph.js" | relURL }}" defer></script>
 </body>
 </html>
