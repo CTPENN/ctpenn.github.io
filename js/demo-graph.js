@@ -3,7 +3,7 @@
    and 3rd degree rings of FIELDS, not people. vis-network 9.1.9, vendored
    locally (static/js/vis-network.min.js — no CDN).
    Drag nodes, scroll to zoom, click a node to highlight its degrees.
-   The live map with real member data comes later with the Vercel backend —
+   The live map with real member data comes later —
    this demo uses sample data only and claims nothing else. */
 (function () {
   var container = document.getElementById('demo-graph');
