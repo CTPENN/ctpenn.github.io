@@ -102,7 +102,15 @@ The LinkedIn group exists but was removed from the site — no group mention on 
 - The demo graph is not the product. The hero node map is a concept illustration. Neither is a live network.
 - The back end is not built as part of the alpha, and no date is promised for it here.
 
-## 8. Open questions — decisions needed
+## 8. Branding
+
+The corporate mark is the circular CTP Energy logo — the LENS logo: a black disc/lens with C at top, T bottom left, P bottom right, ENERGY across the middle, in an alien-encounters-style font. It conveys the entire science — the C, T and P and the physical energy; the disc below is the atom in the outer electron shell, and also the craft in the field that emanates from the craft itself. The logo is both the craft and CTP Energy itself.
+
+It is the CTP Energy logo, NOT the CTP-EOS logo — CTP-EOS is the triangular logo with the letters. Never present the lens logo as the CTP-EOS logo.
+
+File: `~/workspace/ctpverse-dashboard/artwork/ctp-energy-logo.jpg` (640×640).
+
+## 9. Open questions — decisions needed
 
 1. **Graph data model** — what counts as a connection, and how are 1st, 2nd, and 3rd degree defined for real members?
 2. **AI introduction rules** — what makes an introduction worth suggesting, and who controls it?
