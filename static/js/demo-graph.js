@@ -11,7 +11,12 @@
   var resetBtn = document.getElementById('demo-reset');
   if (!container || typeof vis === 'undefined') return;
 
-  var COLORS = { you: '#5ED0F0', d1: '#4ADE80', d2: '#F5B544', d3: '#C084FC', dim: '#5a5a5a' };
+  var _cs = getComputedStyle(document.documentElement);
+  var COLORS = { you: '#5ED0F0',
+    d1: (_cs.getPropertyValue('--degree-1') || '#4ADE80').trim() || '#4ADE80',
+    d2: (_cs.getPropertyValue('--degree-2') || '#F5B544').trim() || '#F5B544',
+    d3: (_cs.getPropertyValue('--degree-3') || '#C084FC').trim() || '#C084FC',
+    dim: '#5a5a5a' };
   var DEGREE_COLORS = [COLORS.you, COLORS.d1, COLORS.d2, COLORS.d3];
 
   function themeColors() {
