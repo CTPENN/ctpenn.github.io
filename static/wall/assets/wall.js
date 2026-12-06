@@ -172,7 +172,7 @@ function networkCardHtml(node) {
     '<div>' + degreeBadge(node.degree) + ' <span class="field-tag">' + escapeHtml(node.field) + '</span></div>' +
     '<p class="headline">' + escapeHtml(node.headline) + '</p>' +
     '<a class="btn secondary small" href="profile.html?id=' + node.id + '">View profile</a> ' +
-    '<button class="btn small connect-btn" type="button">Connect</button>' +
+    '<button class="btn accent small connect-btn" type="button">Connect</button>' +
     '</article>';
 }
 
@@ -225,13 +225,13 @@ function initProfile() {
   const node = nodeById(params.get('id')) || nodeById('n1');
   const hero = document.getElementById('profile-hero');
   if (!hero || !node) return;
-  document.title = node.name + ' — CTPENN (Prototype)';
+  document.title = node.name + ' — CTPENN';
   hero.innerHTML =
     '<div class="hero-top">' + avatarHtml(node, false) +
     '<div><div class="name">' + escapeHtml(node.name) + ' ' + degreeBadge(node.degree) + '</div>' +
     '<div><span class="field-tag">' + escapeHtml(node.field) + '</span> · ' + escapeHtml(node.role) + '</div>' +
     '<p class="headline">' + escapeHtml(node.headline) + '</p>' +
-    '<button class="btn" type="button" id="profile-connect-btn">Connect</button></div></div>';
+    '<button class="btn accent" type="button" id="profile-connect-btn">Connect</button></div></div>';
   const resumeEl = document.getElementById('profile-resume');
   if (resumeEl) resumeEl.textContent = node.resume;
   const countsEl = document.getElementById('profile-degree-counts');
@@ -279,6 +279,13 @@ function initSuggestions() {
 // Degree colors come from the active theme's stylesheet variables
 // (--degree-1/2/3). The map re-reads them on every draw, so a theme
 // change re-colors the nodes. Fallbacks are the ctpenn theme values.
+// Read a theme variable off the document element (the site's main.css
+// defines --text, --border-soft, --mark-bg, --degree-* per theme).
+function themeVar(name, fallback) {
+  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return v || fallback;
+}
+
 function degreeColor(d) {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--degree-' + d).trim();
   if (v) return v;
@@ -320,11 +327,11 @@ function renderMapDetail(node) {
     '<div style="text-align:center">' + avatarHtml(node, false) +
     '<div style="font-weight:700;font-size:17px;margin-top:8px">' + escapeHtml(node.name) + ' ' + degreeBadge(node.degree) + '</div>' +
     '<div><span class="field-tag">' + escapeHtml(node.field) + '</span> · ' + escapeHtml(node.role) + '</div></div>' +
-    '<p style="font-size:14px;color:#d8d8d8">' + escapeHtml(node.headline) + '</p>' +
+    '<p style="font-size:14px;color:var(--text-3,#d8d8d8)">' + escapeHtml(node.headline) + '</p>' +
     '<p class="muted">' + escapeHtml(node.resume) + '</p>' +
     (isYou
       ? '<p class="muted">This is you — the center node. Everyone else on the map sits in rings around you.</p>'
-      : '<a class="btn secondary small" href="profile.html?id=' + node.id + '">View profile</a> <button class="btn small" type="button" id="map-connect-btn">Connect</button>');
+      : '<a class="btn secondary small" href="profile.html?id=' + node.id + '">View profile</a> <button class="btn accent small" type="button" id="map-connect-btn">Connect</button>');
   const btn = document.getElementById('map-connect-btn');
   if (btn) btn.addEventListener('click', () => { btn.textContent = 'Requested'; btn.disabled = true; });
 }
@@ -337,6 +344,10 @@ function initMap() {
   let selectedId = 'you';
 
   function draw() {
+    const cRing = themeVar('--border-soft', '#333333');
+    const cLine = themeVar('--border-soft', '#333333');
+    const cText = themeVar('--text', '#e8e8e8');
+    const cAccent = themeVar('--mark-bg', '#f0a75e');
     let s = '<svg class="map-svg" viewBox="0 0 760 640" role="img" aria-label="Network map — sample data">';
     s += '<defs><clipPath id="map-you-clip"><circle cx="' + MAP_CENTER.x + '" cy="' + MAP_CENTER.y + '" r="30"></circle></clipPath>';
     SAMPLE_NODES.forEach((n) => {
@@ -346,13 +357,13 @@ function initMap() {
     });
     s += '</defs>';
     [1, 2, 3].forEach((d) => {
-      s += '<circle cx="' + MAP_CENTER.x + '" cy="' + MAP_CENTER.y + '" r="' + MAP_RADII[d] + '" fill="none" stroke="#222222" stroke-dasharray="4 4"></circle>';
+      s += '<circle cx="' + MAP_CENTER.x + '" cy="' + MAP_CENTER.y + '" r="' + MAP_RADII[d] + '" fill="none" stroke="' + cRing + '" stroke-dasharray="4 4"></circle>';
     });
     SAMPLE_NODES.forEach((n) => {
       if (!n.parent) return;
       const a = pos[n.parent], b = pos[n.id];
       const dim = activeDegree !== 'all' && n.degree !== Number(activeDegree);
-      s += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="#333333" stroke-width="1.5" opacity="' + (dim ? 0.15 : 1) + '"></line>';
+      s += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + cLine + '" stroke-width="1.5" opacity="' + (dim ? 0.15 : 1) + '"></line>';
     });
     SAMPLE_NODES.forEach((n) => {
       const p = pos[n.id];
@@ -362,18 +373,18 @@ function initMap() {
       if (n.id === 'you') {
         s += '<g class="map-node" data-node-id="you" opacity="' + op + '">' +
           '<image href="assets/avatar-resofactor.jpg" x="' + (p.x - 30) + '" y="' + (p.y - 30) + '" width="60" height="60" clip-path="url(#map-you-clip)"></image>' +
-          '<circle cx="' + p.x + '" cy="' + p.y + '" r="30" fill="none" stroke="' + (sel ? '#f0a75e' : '#333333') + '" stroke-width="' + (sel ? 3 : 2) + '"></circle>' +
-          '<text x="' + p.x + '" y="' + (p.y + 46) + '" fill="#e8e8e8" font-size="13" font-weight="700" text-anchor="middle">Resofactor</text></g>';
+          '<circle cx="' + p.x + '" cy="' + p.y + '" r="30" fill="none" stroke="' + (sel ? cAccent : cLine) + '" stroke-width="' + (sel ? 3 : 2) + '"></circle>' +
+          '<text x="' + p.x + '" y="' + (p.y + 46) + '" fill="' + cText + '" font-size="13" font-weight="700" text-anchor="middle">Resofactor</text></g>';
       } else if (n.photo) {
         s += '<g class="map-node" data-node-id="' + n.id + '" opacity="' + op + '">' +
           '<image href="' + n.photo + '" x="' + (p.x - 22) + '" y="' + (p.y - 22) + '" width="44" height="44" clip-path="url(#map-clip-' + n.id + ')"></image>' +
           '<circle cx="' + p.x + '" cy="' + p.y + '" r="22" fill="none" stroke="' + degreeColor(n.degree) + '" stroke-width="' + (sel ? 4 : 3) + '"></circle>' +
-          '<text x="' + p.x + '" y="' + (p.y + 38) + '" fill="#e8e8e8" font-size="12" text-anchor="middle">' + escapeHtml(n.name) + '</text></g>';
+          '<text x="' + p.x + '" y="' + (p.y + 38) + '" fill="' + cText + '" font-size="12" text-anchor="middle">' + escapeHtml(n.name) + '</text></g>';
       } else {
         s += '<g class="map-node" data-node-id="' + n.id + '" opacity="' + op + '">' +
-          '<circle cx="' + p.x + '" cy="' + p.y + '" r="22" fill="' + degreeColor(n.degree) + '" stroke="' + (sel ? '#f0a75e' : '#000000') + '" stroke-width="' + (sel ? 3 : 2) + '"></circle>' +
+          '<circle cx="' + p.x + '" cy="' + p.y + '" r="22" fill="' + degreeColor(n.degree) + '" stroke="' + (sel ? cAccent : '#000000') + '" stroke-width="' + (sel ? 3 : 2) + '"></circle>' +
           '<text x="' + p.x + '" y="' + (p.y + 5) + '" fill="#000000" font-size="12" font-weight="800" text-anchor="middle">' + escapeHtml(n.initials) + '</text>' +
-          '<text x="' + p.x + '" y="' + (p.y + 38) + '" fill="#e8e8e8" font-size="12" text-anchor="middle">' + escapeHtml(n.name) + '</text></g>';
+          '<text x="' + p.x + '" y="' + (p.y + 38) + '" fill="' + cText + '" font-size="12" text-anchor="middle">' + escapeHtml(n.name) + '</text></g>';
       }
     });
     s += '</svg>';
@@ -398,6 +409,8 @@ function initMap() {
       draw();
     });
   });
+  const themeSelect = document.getElementById('themeSelect');
+  if (themeSelect) themeSelect.addEventListener('change', draw);
   draw();
   renderMapDetail(nodeById('you'));
 }
