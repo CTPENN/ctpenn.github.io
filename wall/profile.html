@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Member Profile — CTPENN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/wall.css">
+</head>
+<body>
+<div class="prototype-banner">SAMPLE DATA — preview · Sample members and posts · Not connected to a backend yet</div>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="mark" aria-hidden="true">CTP</div>
+    <div>
+      <h1>CTPENN<sup class="tm">™</sup></h1>
+      <p class="tagline">Where higher advanced CTP minds meet — information-based nodal networking.</p>
+    </div>
+    <div class="head-right"><span class="onair"><span class="dot" aria-hidden="true"></span>#CTPENN</span><br>CTP Energy Nexus Networking<br>ctpenn.github.io</div>
+  </div>
+</header>
+<nav class="nav-strip" aria-label="Wall sections">
+  <div class="wrap nav-inner">
+    <div class="main-nav">
+      <a href="/">Home</a>
+      <a href="index.html">Wall</a>
+      <a href="map.html">Map</a>
+      <a href="network.html">My Network</a>
+      <a href="profile.html?id=n1" class="active">Profile</a>
+    </div>
+    <input class="header-search" type="search" placeholder="Search the network…" aria-label="Search the network">
+  </div>
+</nav>
+
+<main class="single-column">
+  <section class="card profile-hero" id="profile-hero"></section>
+
+  <section class="card">
+    <h2>Resume summary</h2>
+    <p class="resume" id="profile-resume"></p>
+  </section>
+
+  <section class="card">
+    <h2>Degrees around this member</h2>
+    <div class="degree-counts" id="profile-degree-counts"></div>
+    <p class="muted">Sample counts for the prototype network. In the live map, these rings are drawn around the member, and clicking a node shows who that person is.</p>
+  </section>
+
+  <section>
+    <h2 style="margin: 4px 0 12px;">Posts</h2>
+    <div id="profile-posts"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>CTPENN — CTP Energy Nexus Networking · Sample data — preview · Contact: <a href="mailto:ctpenn@ctp-energy.com">ctpenn@ctp-energy.com</a> · Public contact: <a href="mailto:info@ctp-energy.com">info@ctp-energy.com</a></p>
+</footer>
+<script src="assets/wall.js"></script>
+</body>
+</html>

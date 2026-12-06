@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTPENN — Wall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/wall.css">
+</head>
+<body>
+<div class="prototype-banner">SAMPLE DATA — preview · Sample members and posts · Not connected to a backend yet</div>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="mark" aria-hidden="true">CTP</div>
+    <div>
+      <h1>CTPENN<sup class="tm">™</sup></h1>
+      <p class="tagline">Where higher advanced CTP minds meet — information-based nodal networking.</p>
+    </div>
+    <div class="head-right"><span class="onair"><span class="dot" aria-hidden="true"></span>#CTPENN</span><br>CTP Energy Nexus Networking<br>ctpenn.github.io</div>
+  </div>
+</header>
+<nav class="nav-strip" aria-label="Wall sections">
+  <div class="wrap nav-inner">
+    <div class="main-nav">
+      <a href="/">Home</a>
+      <a href="index.html" class="active">Wall</a>
+      <a href="map.html">Map</a>
+      <a href="network.html">My Network</a>
+      <a href="profile.html?id=n1">Profile</a>
+    </div>
+    <input class="header-search" type="search" placeholder="Search the network…" aria-label="Search the network">
+  </div>
+</nav>
+
+<main class="wall-layout">
+  <aside>
+    <section class="card profile-card">
+      <img class="avatar" src="assets/avatar-resofactor.jpg" alt="Resofactor">
+      <div class="name">Resofactor</div>
+      <div class="field">Consciousness Research · Founder, CTP Space Systems</div>
+      <p class="headline">Working on the nodal model — people as information nodes.</p>
+      <div class="degree-counts">
+        <div><div class="count">6</div><div class="label">1st degree</div></div>
+        <div><div class="count">4</div><div class="label">2nd degree</div></div>
+        <div><div class="count">2</div><div class="label">3rd degree</div></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Network map</h2>
+      <p class="muted">Your network, drawn as a map — you at the center, degrees ringing around you.</p>
+      <p><a href="map.html">Open the map dashboard →</a></p>
+    </section>
+    <section class="card">
+      <h2>My Network</h2>
+      <p class="muted">Your network, shown as degrees — not as a list to scroll past.</p>
+      <p><a href="network.html">See all 12 connections →</a></p>
+      <p class="muted">The live map shows these same connections as rings around you: you at the center, first degree green, second orange, third purple. This list is the prototype; the map replaces it.</p>
+    </section>
+  </aside>
+
+  <section>
+    <div class="card compose-box">
+      <h2>Share with the network</h2>
+      <textarea id="compose-box" placeholder="What are you working on? Pitch yourself — who you are, what you are looking for."></textarea>
+      <div class="compose-actions">
+        <span class="compose-hint">Posts are shown to your network. No throttling, no algorithm ranking them down.</span>
+        <button class="btn" type="button" id="compose-post-btn">Post</button>
+      </div>
+    </div>
+    <div id="feed"></div>
+  </section>
+
+  <aside>
+    <section class="card">
+      <h2>Degrees, at a glance</h2>
+      <div class="legend-row"><span class="legend-dot you"></span> You — the center node</div>
+      <div class="legend-row"><span class="legend-dot d1"></span> 1st degree — direct connections</div>
+      <div class="legend-row"><span class="legend-dot d2"></span> 2nd degree — connections of connections</div>
+      <div class="legend-row"><span class="legend-dot d3"></span> 3rd degree — one step further out</div>
+      <p class="muted">Click a badge on any post to see that author's degree. Click a name to open their profile.</p>
+    </section>
+    <section class="card">
+      <h2>Suggested nodes</h2>
+      <div id="suggested-nodes"></div>
+      <p class="muted">People in your 2nd degree, in fields near yours. Sample data.</p>
+    </section>
+    <section class="card">
+      <h2>How CTPENN works</h2>
+      <ul class="principles">
+        <li><strong>No throttling.</strong> Your reach is limited only by the limits you set yourself.</li>
+        <li><strong>Member-set limits.</strong> You decide how many inbound and outbound messages you take per day — the network enforces it.</li>
+        <li><strong>Meritocracy.</strong> Authenticity, contribution, and coherence matter more than metrics.</li>
+        <li><strong>People as nodes.</strong> A person is an information node — an awareness — and the network is navigated topographically, not scrolled as a feed.</li>
+      </ul>
+    </section>
+  </aside>
+</main>
+
+<footer class="site-footer">
+  <p>CTPENN — CTP Energy Nexus Networking · Sample data — preview · Contact: <a href="mailto:ctpenn@ctp-energy.com">ctpenn@ctp-energy.com</a> · Public contact: <a href="mailto:info@ctp-energy.com">info@ctp-energy.com</a></p>
+</footer>
+<script src="assets/wall.js"></script>
+</body>
+</html>
