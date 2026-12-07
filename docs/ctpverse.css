@@ -203,6 +203,14 @@ body {
 [data-theme="l-files-white"] .ctp-site-chrome .site-head h1{color:#000000; text-shadow:none}
 [data-theme="l-files-white"] .ctp-site-chrome .site-head .tagline{color:#444444; text-shadow:none}
 
+/* Brand lock (Dec 7): the CTPENN title stays CTPENN orange in every theme.
+   (Same pattern as the CTPETEAMS manual title, locked blue #5ED0F0.)
+   The base rule uses var(--title-text), which renders light blue live
+   under some themes despite the theme blocks defining #F0A75E; this rule
+   wins on specificity (0,4,1) and source order, so the title is orange
+   in every theme. Scoped to the manual's masthead title only. */
+:root[data-theme] .ctp-site-chrome .site-head h1{color:#F0A75E}
+
 /* --- Menu-bar: scrolls with the page, not sticky ---
    The menu-bar is not pinned: it scrolls away with the rest of the
    page, like the site chrome above it. The bar then behaves as a
