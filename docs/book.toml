@@ -1,0 +1,19 @@
+[book]
+title = "CTPENN Manual"
+authors = ["Resofactor"]
+description = "The manual for CTPENN — CTP Energy Nexus Networking, visual nodal networking for higher minds."
+language = "en"
+multilingual = false
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+default-theme = "coal"
+preferred-dark-theme = "coal"
+additional-css = ["themes.css", "ctpverse.css"]
+additional-js = ["ctpverse-theme.js"]
+git-repository-url = "https://github.com/ctpenn/ctpenn.github.io"
+edit-url-template = "https://github.com/ctpenn/ctpenn.github.io/edit/main/docs/{path}"
