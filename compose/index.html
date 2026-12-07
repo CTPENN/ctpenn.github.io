@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en" data-theme="ctpenn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Write — CTPENN</title>
+<meta name="description" content="Write a post on CTPENN — rich-text editor with drafts saved in your browser and one-click LinkedIn plain text.">
+<link rel="icon" href="/assets/branding/ctpenn-favicon.jpg?v=avatar2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --page:#000000; --surface:#111111; --text:#E8E8E8; --muted:#A8A8A8;
+    --line:#333333; --accent:#F0A75E; --accent-text:#000000;
+    --input-bg:#000000; --btn-bg:#111111;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55}
+  a{color:var(--accent)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px 48px}
+  /* Masthead — matches the CTPENN homepage header */
+  .site-head{display:flex;align-items:center;gap:14px;padding:18px 0 12px;flex-wrap:wrap}
+  .mark{width:64px;height:64px;background:var(--accent);color:#000;display:flex;
+    align-items:center;justify-content:center;font-family:Orbitron,sans-serif;
+    font-weight:900;font-size:19px;letter-spacing:.04em;flex:0 0 auto}
+  .site-head h1{font-family:Orbitron,sans-serif;font-size:30px;margin:0;color:var(--accent);
+    letter-spacing:.04em}
+  .site-head h1 sup{font-size:.45em}
+  .tagline{margin:2px 0 0;color:var(--muted);font-size:14px}
+  /* Nav strip — same links as the homepage nav */
+  .nav-strip{display:flex;gap:4px;flex-wrap:wrap;align-items:center;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:8px 0;margin-bottom:20px}
+  .nav-strip a{color:var(--text);text-decoration:none;padding:6px 10px;border-radius:4px;font-size:15px}
+  .nav-strip a:hover{color:#fff;background:#1a1a1a}
+  .nav-strip a.active{color:var(--accent);font-weight:700}
+  h2.page-title{font-family:Orbitron,sans-serif;color:var(--accent);font-size:22px;margin:4px 0 4px}
+  .lede{color:var(--muted);margin:0 0 18px;font-size:14.5px}
+  label.field-label{display:block;font-family:Orbitron,sans-serif;font-size:13px;
+    letter-spacing:.06em;color:var(--accent);margin:16px 0 6px;text-transform:uppercase}
+  #title{width:100%;background:var(--input-bg);color:var(--text);
+    border:1px solid var(--line);border-radius:4px;padding:10px 12px;
+    font-size:17px;font-family:inherit}
+  #title:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .tox-tinymce{border:1px solid var(--line)!important;border-radius:4px!important}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 6px}
+  button.btn, a.btn{cursor:pointer;background:var(--accent);color:var(--accent-text);
+    border:1px solid var(--accent);border-radius:4px;padding:10px 16px;
+    font-size:15px;font-weight:700;font-family:inherit;text-decoration:none}
+  button.btn.secondary{background:var(--btn-bg);color:var(--text);border-color:var(--line)}
+  button.btn:hover{filter:brightness(1.1)}
+  .status{min-height:22px;color:var(--accent);font-size:14px;margin:4px 0 0}
+  .status .ok{color:#4ADE80}
+  /* LinkedIn preview */
+  #linkedin-preview{width:100%;min-height:120px;background:var(--input-bg);color:var(--text);
+    border:1px solid var(--line);border-radius:4px;padding:10px 12px;
+    font-family:inherit;font-size:14px;white-space:pre-wrap;word-wrap:break-word}
+  /* Drafts */
+  #drafts{list-style:none;margin:8px 0 0;padding:0}
+  #drafts li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    background:var(--surface);border:1px solid var(--line);border-radius:4px;
+    padding:10px 12px;margin-bottom:8px}
+  #drafts .draft-title{font-weight:700;flex:1 1 200px;overflow-wrap:anywhere}
+  #drafts .draft-meta{color:var(--muted);font-size:13px}
+  #drafts button{cursor:pointer;background:var(--btn-bg);color:var(--text);
+    border:1px solid var(--line);border-radius:4px;padding:6px 12px;font-size:14px}
+  #drafts button:hover{border-color:var(--accent);color:var(--accent)}
+  #drafts button.danger:hover{border-color:#f87171;color:#f87171}
+  .empty{color:var(--muted);font-size:14px}
+  .foot{margin-top:28px;border-top:1px solid var(--line);padding-top:12px;
+    color:var(--muted);font-size:13px}
+  @media (max-width:600px){
+    .site-head h1{font-size:24px}
+    .mark{width:52px;height:52px;font-size:16px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-head">
+    <div class="mark" aria-hidden="true">CTP</div>
+    <div>
+      <h1>CTPENN<sup>™</sup></h1>
+      <p class="tagline">Where higher advanced CTP minds meet — information-based nodal networking.</p>
+    </div>
+  </header>
+
+  <nav class="nav-strip" aria-label="Portal sections">
+    <a href="/">Home</a>
+    <a href="/manifesto/">Manifesto</a>
+    <a href="/intro/">Intro</a>
+    <a href="/narrative-layer/">Narrative Layer</a>
+    <a href="/community-builders/">Community</a>
+    <a href="/c-nodal/">C-Nodal</a>
+    <a href="/compose/" class="active" aria-current="page">Write</a>
+  </nav>
+
+  <main>
+    <h2 class="page-title">Write</h2>
+    <p class="lede">Draft a post in the editor. Drafts are saved in this browser only — nothing is
+    uploaded. “Copy LinkedIn text” turns the formatted post into plain text you can paste
+    straight into LinkedIn.</p>
+    <p class="lede">“Save to GitHub” stores the post as a file in the CTPVerse/ctp-editor-content repo, so it survives this browser.</p>
+
+    <label class="field-label" for="title">Title</label>
+    <input type="text" id="title" placeholder="Post title…" autocomplete="off">
+
+    <label class="field-label" for="editor">Post</label>
+    <textarea id="editor" rows="12" placeholder="Write your post…"></textarea>
+
+    <div class="btn-row">
+      <button type="button" class="btn" id="save-draft">Save draft</button>
+      <button type="button" class="btn" id="save-github">Save to GitHub</button>
+      <button type="button" class="btn secondary" id="copy-linkedin">Copy LinkedIn text</button>
+      <button type="button" class="btn secondary" id="new-draft">New draft</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+
+    <label class="field-label" for="linkedin-preview">LinkedIn text (preview)</label>
+    <pre id="linkedin-preview" aria-live="polite"></pre>
+
+    <h2 class="page-title" style="margin-top:28px">Drafts</h2>
+    <p class="lede">Saved in this browser (<code>localStorage</code> key <code>ctpenn-drafts</code>).</p>
+    <ul id="drafts"></ul>
+    <p class="empty" id="no-drafts">No drafts saved yet.</p>
+
+    <h2 class="page-title" style="margin-top:28px">GitHub docs</h2>
+    <p class="lede">Saved to the CTPVerse/ctp-editor-content repo.</p>
+    <ul id="gh-docs"></ul>
+    <p class="empty" id="no-gh-docs">No docs saved to GitHub yet.</p>
+  </main>
+
+  <footer class="foot">
+    <span><b>CTPENN™</b> — CTP Energy Nexus Networking, by CTP Energy.</span>
+    <span> · Contact: <a href="mailto:info@ctp-energy.com">info@ctp-energy.com</a></span>
+  </footer>
+</div>
+
+<script src="/js/tinymce/tinymce.min.js"></script>
+<script src="/js/html-to-linkedin.js"></script>
+<script>
+(function () {
+  'use strict';
+  var STORAGE_KEY = 'ctpenn-drafts';
+  var titleEl = document.getElementById('title');
+  var statusEl = document.getElementById('status');
+  var previewEl = document.getElementById('linkedin-preview');
+  var draftsEl = document.getElementById('drafts');
+  var noDraftsEl = document.getElementById('no-drafts');
+  var currentId = null; // id of the draft being edited, null = new draft
+
+  function getHtml() {
+    return (window.tinymce && tinymce.get('editor')) ? tinymce.get('editor').getContent() : '';
+  }
+  function setHtml(html) {
+    if (window.tinymce && tinymce.get('editor')) tinymce.get('editor').setContent(html || '');
+  }
+  function showStatus(msg, ok) {
+    statusEl.innerHTML = ok ? '<span class="ok">' + msg + '</span>' : msg;
+  }
+  function loadDrafts() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function storeDrafts(arr) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+  }
+  function updatePreview() {
+    var text = '';
+    try { text = window.htmlToLinkedInText ? window.htmlToLinkedInText(getHtml()) : ''; }
+    catch (e) { text = ''; }
+    previewEl.textContent = text;
+    return text;
+  }
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function renderDrafts() {
+    var drafts = loadDrafts();
+    draftsEl.innerHTML = '';
+    noDraftsEl.style.display = drafts.length ? 'none' : '';
+    drafts.forEach(function (d) {
+      var li = document.createElement('li');
+      var when = d.savedAt ? new Date(d.savedAt).toLocaleString() : '';
+      li.innerHTML =
+        '<span class="draft-title"></span>' +
+        '<span class="draft-meta"></span>' +
+        '<button type="button" data-act="load">Load</button>' +
+        '<button type="button" data-act="delete" class="danger">Delete</button>';
+      li.querySelector('.draft-title').textContent = d.title || '(Untitled)';
+      li.querySelector('.draft-meta').textContent = when;
+      li.querySelector('[data-act="load"]').addEventListener('click', function () {
+        titleEl.value = d.title || '';
+        setHtml(d.html || '');
+        currentId = d.id;
+        updatePreview();
+        showStatus('Draft loaded: ' + (d.title || '(Untitled)'));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      li.querySelector('[data-act="delete"]').addEventListener('click', function () {
+        storeDrafts(loadDrafts().filter(function (x) { return x.id !== d.id; }));
+        if (currentId === d.id) currentId = null;
+        renderDrafts();
+        showStatus('Draft deleted.');
+      });
+      draftsEl.appendChild(li);
+    });
+  }
+
+  document.getElementById('save-draft').addEventListener('click', function () {
+    var drafts = loadDrafts();
+    var html = getHtml();
+    var title = titleEl.value.trim();
+    if (!title && !html.replace(/<[^>]+>/g, '').trim()) {
+      showStatus('Nothing to save — add a title or some text first.');
+      return;
+    }
+    var now = new Date().toISOString();
+    if (currentId) {
+      var found = false;
+      drafts = drafts.map(function (d) {
+        if (d.id === currentId) {
+          found = true;
+          return { id: d.id, title: title, html: html, savedAt: now };
+        }
+        return d;
+      });
+      if (!found) currentId = null;
+    }
+    if (!currentId) {
+      var draft = {
+        id: 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+        title: title, html: html, savedAt: now
+      };
+      drafts.unshift(draft);
+      currentId = draft.id;
+    }
+    storeDrafts(drafts);
+    renderDrafts();
+    showStatus('Draft saved.', true);
+  });
+
+  document.getElementById('copy-linkedin').addEventListener('click', function () {
+    var text = updatePreview();
+    if (!text) { showStatus('Nothing to copy — write something first.'); return; }
+    function done() { showStatus('Copied — LinkedIn text is on your clipboard.', true); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else { fallbackCopy(text, done); }
+  });
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); }
+    catch (e) { showStatus('Copy failed — select the preview text and copy it manually.'); }
+    document.body.removeChild(ta);
+  }
+
+  document.getElementById('new-draft').addEventListener('click', function () {
+    titleEl.value = '';
+    setHtml('');
+    currentId = null;
+    updatePreview();
+    showStatus('New draft started.');
+    titleEl.focus();
+  });
+
+
+  // ---- GitHub backend (api/editor.js) ----
+  // Saves the post as content/<app>/<slug>.md in CTPVerse/ctp-editor-content.
+  // localStorage drafts stay as the offline fallback.
+  var GH_APP = 'ctpenn';
+  var ghPath = null;
+  var ghSha = null;
+  var ghDocsEl = document.getElementById('gh-docs');
+  var ghEmptyEl = document.getElementById('no-gh-docs');
+
+  function ghSlug(title) {
+    return String(title || 'untitled').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'untitled';
+  }
+  async function ghCall(path, opts) {
+    var r = await fetch(path, opts);
+    var d = null;
+    try { d = await r.json(); } catch (e) {}
+    return { status: r.status, data: d };
+  }
+  async function ghList() {
+    try {
+      var r = await ghCall('/api/editor?list=1&app=' + encodeURIComponent(GH_APP));
+      if (r.status === 503) { ghEmptyEl.textContent = 'GitHub save is not set up yet on this app — the drafts above are browser-only until the app gets its GitHub token.'; return; }
+      if (r.status !== 200) { ghEmptyEl.textContent = 'Could not list GitHub docs.'; return; }
+      var docs = (r.data && r.data.docs) || [];
+      ghDocsEl.innerHTML = '';
+      ghEmptyEl.style.display = docs.length ? 'none' : '';
+      docs.forEach(function (d) {
+        var li = document.createElement('li');
+        li.innerHTML = '<span class="draft-title"></span><button type="button" data-ghload="">Load</button>';
+        li.querySelector('.draft-title').textContent = d.name.replace(/\.md$/, '');
+        li.querySelector('[data-ghload]').setAttribute('data-ghload', d.path);
+        li.querySelector('[data-ghload]').addEventListener('click', function () {
+          ghCall('/api/editor?path=' + encodeURIComponent(d.path)).then(function (r2) {
+            if (r2.status === 200 && r2.data) {
+              titleEl.value = r2.data.title || '';
+              setHtml(r2.data.html || '');
+              ghPath = r2.data.path; ghSha = r2.data.sha;
+              updatePreview();
+              showStatus('GitHub doc loaded: ' + r2.data.path);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else { showStatus('Could not load that GitHub doc.'); }
+          });
+        });
+        ghDocsEl.appendChild(li);
+      });
+    } catch (e) { ghEmptyEl.textContent = 'Could not reach the GitHub backend.'; }
+  }
+  document.getElementById('save-github').addEventListener('click', function () {
+    var html = getHtml();
+    var title = titleEl.value.trim();
+    if (!title && !html.replace(/<[^>]+>/g, '').trim()) { showStatus('Nothing to save — add a title or some text first.'); return; }
+    var path = 'content/' + GH_APP + '/' + ghSlug(title) + '.md';
+    showStatus('Saving to GitHub…');
+    var keepLocal = function () { document.getElementById('save-draft').click(); };
+    (async function () {
+      try {
+        var sha = (ghPath === path) ? ghSha : null;
+        if (!sha) {
+          var cur = await ghCall('/api/editor?path=' + encodeURIComponent(path));
+          if (cur.status === 200 && cur.data) sha = cur.data.sha;
+        }
+        var r = await ghCall('/api/editor', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: title || '(Untitled)', html: html, path: path, sha: sha }) });
+        if (r.status === 503) { keepLocal(); showStatus('GitHub save is not set up yet on this app — draft saved in this browser only. (The app needs its GitHub token.)'); return; }
+        if (r.status !== 200 || !r.data) { keepLocal(); showStatus('GitHub save failed' + (r.data && r.data.detail ? ': ' + r.data.detail : '.') + ' Draft saved in this browser only.'); return; }
+        ghPath = r.data.path; ghSha = r.data.sha;
+        ghList();
+        keepLocal();
+        showStatus('Saved to GitHub: ' + escapeHtml(r.data.path) + ' — <a href="' + escapeHtml(r.data.html_url) + '" target="_blank" rel="noopener">view file</a>', true);
+      } catch (e) { keepLocal(); showStatus('Could not reach GitHub — draft saved in this browser only.'); }
+    })();
+  });
+  ghList();
+  tinymce.init({
+    selector: '#editor',
+    license_key: 'gpl',
+    plugins: 'lists link image',
+    toolbar: 'undo redo | blocks | bold italic underline | bullist numlist | blockquote link image',
+    menubar: false,
+    skin: 'oxide-dark',
+    content_css: 'dark',
+    height: 400,
+    branding: false,
+    promotion: false,
+    setup: function (editor) {
+      editor.on('change keyup', updatePreview);
+      editor.on('init', function () { updatePreview(); renderDrafts(); });
+    }
+  });
+  // Render the drafts list even if TinyMCE is slow to init.
+  renderDrafts();
+})();
+</script>
+</body>
+</html>
