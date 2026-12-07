@@ -14,6 +14,6 @@ create-missing = false
 default-theme = "coal"
 preferred-dark-theme = "coal"
 additional-css = ["themes.css", "ctpverse.css"]
-additional-js = ["ctpverse-theme.js"]
+additional-js = ["ctpverse-theme.js", "ctp-music.js"]
 git-repository-url = "https://github.com/ctpenn/ctpenn.github.io"
 edit-url-template = "https://github.com/ctpenn/ctpenn.github.io/edit/main/docs/{path}"
