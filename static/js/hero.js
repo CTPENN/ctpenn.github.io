@@ -93,7 +93,11 @@
      random slide other than the current one, so the rotation never walks
      in DOM order. The Hero X of 10 counter shows whichever slide is
      current. The prev / next arrows and swipes step linearly through DOM
-     order. */
+     order.
+     Mobile load: the rotation STARTS on slide 1, the one eager in markup
+     with fetchpriority=high, so the stage is never black on slow data —
+     the random pick only starts from the first 5s advance. (Same rule as
+     the CTPETEAMS mobile pass.) */
   /* Hydrate the target, then wait for it to decode before dissolving in
      (an image that has not decoded yet pops in mid-fade and reads as a chop)
      — but never stall the rotation on a slow image: 600ms at most. */
@@ -166,6 +170,6 @@
   banner.addEventListener('focusin',stop);
   banner.addEventListener('focusout',start);
   document.addEventListener('visibilitychange',function(){ if(document.hidden){ stop(); } else { start(); } });
-  showWhenReady(Math.floor(Math.random()*slides.length),false);
+  showWhenReady(0,false);
   start();
 })();

@@ -171,7 +171,9 @@
   var nextBtn = document.getElementById("mpNext");
   /* Default station: Abstrait, first station of the Chillout & Lounge group. */
   var idx = 5;
+  var started = false;
   function loadStation(i){
+    started = true;
     idx = (i + STATIONS.length) % STATIONS.length;
     var s = STATIONS[idx];
     var url = widgetURL(s.id);
@@ -191,13 +193,31 @@
   }
   if(prevBtn) prevBtn.addEventListener("click", function(){ loadStation(idx - 1); });
   if(nextBtn) nextBtn.addEventListener("click", function(){ loadStation(idx + 1); });
-  loadStation(idx);
+  /* Mobile load: the laut.fm iframe (and its stream) must not download on
+     page load — the player sits in the right column, below the fold on a
+     phone. Load the first station only when the player scrolls near the
+     viewport; the theme-change reload below is guarded until then, so a
+     theme switch before first view does not start the player early.
+     (Same rule as the CTPETEAMS / CTPIDM mobile passes.) */
+  var playerBox = document.getElementById("ctp-music");
+  function startPlayer(){
+    if(started) return;
+    loadStation(idx);
+  }
+  if(playerBox && window.IntersectionObserver){
+    var io = new IntersectionObserver(function(entries){
+      if(entries[0] && entries[0].isIntersecting){ io.disconnect(); startPlayer(); }
+    }, { rootMargin: "400px" });
+    io.observe(playerBox);
+  } else {
+    startPlayer();
+  }
   /* Rebuild the player when the theme changes, so it keeps matching. */
   if(window.MutationObserver){
     var lastTheme = document.documentElement.getAttribute("data-theme");
     new MutationObserver(function(){
       var t = document.documentElement.getAttribute("data-theme");
-      if(t !== lastTheme){ lastTheme = t; var u = widgetURL(STATIONS[idx].id); loadFailed = false; frame.src = u; armWatchdog(); probePlayer(u); }
+      if(t !== lastTheme){ lastTheme = t; if(!started) return; var u = widgetURL(STATIONS[idx].id); loadFailed = false; frame.src = u; armWatchdog(); probePlayer(u); }
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
 })();
