@@ -13,6 +13,7 @@
   var banner=document.getElementById('hero-banner');
   if(!banner) return;
   var captions=[
+    'The thirteen foundational entities — Resofactor and Translator activate the CE entities.',
     'Where higher advanced CTP minds meet — information-based nodal networking.',
     'C-NODAL \u2014 nodes connecting to nodes.',
     'The conscious network.',
